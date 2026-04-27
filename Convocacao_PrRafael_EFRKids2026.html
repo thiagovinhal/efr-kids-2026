@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CONVOCAÇÃO OFICIAL // AGÊNCIA DO REINO</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap');
+  :root {
+    --verde: #00ff88; --verde-dim: #00c864; --preto: #050a05;
+    --papel: #0a1a0a; --cinza: #1a2a1a; --texto: #c8ffc8;
+    --dim: #4a7a4a; --alert: #ff4444; --gold: #ffd700;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--preto); min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px; font-family: 'Share Tech Mono', monospace;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,100,0.012) 2px, rgba(0,255,100,0.012) 4px);
+    pointer-events: none; z-index: 100;
+  }
+  .envelope { max-width: 680px; width: 100%; }
+  .classification-tape {
+    background: var(--alert); color: #fff;
+    font-family: 'Bebas Neue', sans-serif; font-size: 13px;
+    letter-spacing: 4px; text-align: center; padding: 8px;
+  }
+  .document { background: var(--papel); border: 1px solid var(--dim); border-top: none; position: relative; overflow: hidden; }
+  .document::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--verde), transparent);
+    animation: scan 3s linear infinite;
+  }
+  @keyframes scan { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  .agency-header { padding: 32px 40px 24px; border-bottom: 1px solid var(--dim); display: flex; align-items: flex-start; gap: 24px; }
+  .agency-logo svg { width: 64px; height: 64px; filter: drop-shadow(0 0 8px var(--verde)); }
+  .agency-title-block { flex: 1; }
+  .agency-name {
+    font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--verde);
+    letter-spacing: 6px; text-shadow: 0 0 20px rgba(0,255,136,0.5); line-height: 1; margin-bottom: 4px; position: relative;
+  }
+  .agency-name::before, .agency-name::after {
+    content: attr(data-text); position: absolute; top: 0; left: 0;
+    font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 6px;
+  }
+  .agency-name::before { color: #ff0044; clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%); animation: g1 5s infinite; }
+  .agency-name::after { color: #00ffff; clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%); animation: g2 5s infinite; }
+  @keyframes g1 { 0%,90%,100%{transform:translateX(0);opacity:0} 92%{transform:translateX(-3px);opacity:1} 95%{transform:translateX(0);opacity:0} }
+  @keyframes g2 { 0%,90%,100%{transform:translateX(0);opacity:0} 93%{transform:translateX(3px);opacity:1} 96%{transform:translateX(0);opacity:0} }
+  .agency-subtitle { font-size: 10px; color: var(--dim); letter-spacing: 3px; }
+  .doc-meta { text-align: right; font-size: 10px; color: var(--dim); line-height: 1.8; }
+  .doc-meta .hl { color: var(--verde); font-weight: bold; }
+  .doc-meta .urg { color: var(--alert); font-weight: bold; }
+  .status-bar { background: var(--cinza); border-bottom: 1px solid var(--dim); padding: 8px 40px; display: flex; gap: 24px; font-size: 10px; color: var(--dim); }
+  .status-item { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--verde); box-shadow: 0 0 6px var(--verde); animation: pulse 1.5s ease-in-out infinite; }
+  .dot.red { background: var(--alert); box-shadow: 0 0 6px var(--alert); }
+  .dot.gold { background: var(--gold); box-shadow: 0 0 6px var(--gold); animation: pulse 0.6s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .convocation-banner {
+    background: linear-gradient(135deg, rgba(0,255,136,0.08), rgba(0,255,136,0.02));
+    border-top: 2px solid var(--verde); border-bottom: 2px solid var(--verde);
+    padding: 20px 40px; text-align: center; position: relative; overflow: hidden;
+  }
+  .convocation-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,255,136,0.02) 10px, rgba(0,255,136,0.02) 20px);
+  }
+  .conv-label { font-size: 10px; color: var(--dim); letter-spacing: 4px; margin-bottom: 6px; }
+  .conv-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--verde);
+    letter-spacing: 10px; text-shadow: 0 0 40px rgba(0,255,136,0.6), 0 0 80px rgba(0,255,136,0.2); line-height: 1;
+  }
+  .conv-sub { font-size: 10px; color: var(--dim); letter-spacing: 3px; margin-top: 6px; }
+  .doc-body { padding: 36px 40px; }
+  .to-block { margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px dashed var(--dim); }
+  .lbl { font-size: 9px; letter-spacing: 3px; color: var(--dim); margin-bottom: 4px; }
+  .recipient { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--verde); letter-spacing: 4px; text-shadow: 0 0 30px rgba(0,255,136,0.4); line-height: 1; }
+  .recipient-code { font-size: 11px; color: var(--dim); margin-top: 4px; letter-spacing: 2px; }
+  .txt { font-family: 'Rajdhani', sans-serif; font-size: 16px; color: var(--texto); line-height: 1.85; margin-bottom: 20px; }
+  .txt .cd { font-family: 'Share Tech Mono', monospace; color: var(--verde); font-size: 14px; }
+  .txt .b { color: #fff; font-weight: 700; }
+  .txt .al { color: var(--alert); font-weight: 700; }
+  .mission-box {
+    background: rgba(0,255,136,0.04); border: 1px solid var(--verde-dim);
+    border-left: 4px solid var(--verde); padding: 20px 24px; margin: 28px 0; position: relative;
+  }
+  .mission-box::before {
+    content: 'TERMOS DA CONVOCAÇÃO'; position: absolute; top: -10px; left: 16px;
+    background: var(--papel); padding: 0 8px; font-size: 9px; letter-spacing: 3px; color: var(--verde);
+  }
+  .mi { display: flex; gap: 12px; margin-bottom: 12px; font-family: 'Rajdhani', sans-serif; font-size: 15px; color: var(--texto); align-items: flex-start; }
+  .mi:last-child { margin-bottom: 0; }
+  .mi-icon { color: var(--verde); font-family: 'Share Tech Mono', monospace; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
+  .verse-block { background: var(--cinza); border: 1px solid var(--dim); padding: 20px 24px; margin: 24px 0; text-align: center; position: relative; }
+  .verse-block::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--verde), transparent); }
+  .verse-block::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--verde), transparent); }
+  .verse-txt { font-family: 'Rajdhani', sans-serif; font-size: 17px; color: #fff; font-style: italic; line-height: 1.6; margin-bottom: 8px; }
+  .verse-ref { font-size: 11px; color: var(--verde); letter-spacing: 3px; }
+  .no-refusal {
+    background: rgba(255,68,68,0.06); border: 1px solid rgba(255,68,68,0.3);
+    border-left: 4px solid var(--alert); padding: 14px 20px; margin: 24px 0;
+    font-family: 'Share Tech Mono', monospace; font-size: 12px; color: rgba(255,68,68,0.9); letter-spacing: 1px;
+  }
+  .no-refusal::before { content: '⚠ ATENÇÃO: '; font-weight: bold; }
+  .sig-block { margin-top: 32px; padding-top: 20px; border-top: 1px dashed var(--dim); display: flex; align-items: flex-end; justify-content: space-between; }
+  .sig-lbl { font-size: 9px; letter-spacing: 2px; color: var(--dim); margin-bottom: 4px; }
+  .sig-name { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--verde); letter-spacing: 3px; }
+  .sig-title { font-size: 10px; color: var(--dim); letter-spacing: 1px; margin-top: 2px; }
+  .seal { width: 80px; height: 80px; border: 2px solid var(--verde); border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--verde); text-align: center; box-shadow: 0 0 20px rgba(0,255,136,0.2); position: relative; }
+  .seal::before { content: ''; position: absolute; inset: 4px; border: 1px solid rgba(0,255,136,0.3); border-radius: 50%; }
+  .seal-txt { font-family: 'Bebas Neue', sans-serif; font-size: 10px; letter-spacing: 2px; line-height: 1.2; }
+  .seal-icon { font-size: 18px; margin-bottom: 2px; }
+  .doc-footer { background: var(--cinza); border-top: 1px solid var(--dim); padding: 12px 40px; display: flex; justify-content: space-between; align-items: center; }
+  .f-code { font-size: 9px; color: var(--dim); letter-spacing: 2px; }
+  .f-destroy { font-size: 9px; color: var(--alert); letter-spacing: 2px; opacity: 0.7; }
+  .bottom-tape { background: var(--alert); color: #fff; font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 4px; text-align: center; padding: 8px; }
+  .cursor::after { content: '_'; animation: blink 1s step-end infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  @media (max-width: 600px) {
+    .agency-header { flex-direction: column; gap: 16px; }
+    .doc-meta { text-align: left; }
+    .recipient { font-size: 26px; }
+    .agency-name { font-size: 20px; }
+    .conv-title { font-size: 34px; letter-spacing: 5px; }
+    .sig-block { flex-direction: column; gap: 20px; align-items: flex-start; }
+    .doc-body, .agency-header { padding: 24px 20px; }
+    .status-bar { padding: 8px 20px; flex-wrap: wrap; gap: 12px; }
+    .doc-footer { padding: 12px 20px; }
+    .convocation-banner { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="envelope">
+
+  <div class="classification-tape">CONFIDENCIAL &nbsp;·&nbsp; DESTINATÁRIO ÚNICO &nbsp;·&nbsp; CONFIDENCIAL</div>
+
+  <div class="document">
+
+    <div class="agency-header">
+      <div class="agency-logo">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 4 L56 16 L56 36 Q56 52 32 60 Q8 52 8 36 L8 16 Z" stroke="#00ff88" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+          <path d="M32 10 L50 20 L50 36 Q50 48 32 55 Q14 48 14 36 L14 20 Z" stroke="#00ff88" stroke-width="0.5" fill="rgba(0,255,136,0.05)" stroke-linejoin="round"/>
+          <line x1="32" y1="22" x2="32" y2="44" stroke="#00ff88" stroke-width="2"/>
+          <line x1="22" y1="33" x2="42" y2="33" stroke="#00ff88" stroke-width="2"/>
+          <circle cx="32" cy="33" r="4" stroke="#00ff88" stroke-width="1" fill="rgba(0,255,136,0.1)"/>
+        </svg>
+      </div>
+      <div class="agency-title-block">
+        <div class="agency-name" data-text="AGÊNCIA DO REINO">AGÊNCIA DO REINO</div>
+        <div class="agency-subtitle">Divisão de Operações Especiais · Seção Kids 2026</div>
+      </div>
+      <div class="doc-meta">
+        <div>PROTOCOLO: <span class="hl">ARK-2026-K5</span></div>
+        <div>DATA: <span class="hl">AGOSTO 2026</span></div>
+        <div>NÍVEL: <span class="urg">CONVOCAÇÃO OFICIAL</span></div>
+        <div>RECUSA: <span class="urg">NÃO PREVISTA</span></div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-item"><div class="dot"></div><span>SISTEMA ATIVO</span></div>
+      <div class="status-item"><div class="dot gold"></div><span>ALERTA MÁXIMO</span></div>
+      <div class="status-item"><div class="dot red"></div><span>ACESSO RESTRITO</span></div>
+      <div class="status-item"><div class="dot"></div><span>CRIPTOGRAFIA: ON</span></div>
+    </div>
+
+    <div class="convocation-banner">
+      <div class="conv-label">// documento oficial //</div>
+      <div class="conv-title">CONVOCAÇÃO</div>
+      <div class="conv-sub">AGÊNCIA DO REINO · OPERAÇÃO EFR KIDS 2026 · NÍVEL MÁXIMO</div>
+    </div>
+
+    <div class="doc-body">
+
+      <div class="to-block">
+        <div class="lbl">// agente convocado</div>
+        <div class="recipient">PR. RAFAEL DIEDRICH</div>
+        <div class="recipient-code">CODINOME: <span style="color:var(--verde)">GIRAFAEL 🦒</span> &nbsp;·&nbsp; CLEARANCE NÍVEL 5 &nbsp;·&nbsp; PRESENÇA OBRIGATÓRIA</div>
+      </div>
+
+      <div class="txt">Agente <span class="b">Girafael</span>,</div>
+
+      <div class="txt">A <span class="b">Agência do Reino</span> identificou em você as credenciais necessárias para uma das operações mais críticas de 2026. Sua habilidade de transmitir a verdade mais poderosa do universo — o <span class="cd">EVANGELHO</span> — de forma que alcança corações pequenos e muda eternidades, não passou despercebida.</div>
+
+      <div class="txt">Esta não é uma solicitação. <span class="al">Esta é uma convocação.</span></div>
+
+      <div class="txt">Em <span class="cd">28 e 29 de agosto de 2026</span>, a Agência abrirá sua Base de Operações na <span class="b">Mosaic Church, Orlando, FL</span>. Dezenas de pequenos agentes entre <span class="b">4 e 10 anos</span> aguardam ser equipados para a maior missão de suas vidas. A Agência precisa de sua voz. Sem ela, a operação está incompleta.</div>
+
+      <div class="mission-box">
+        <div class="mi"><div class="mi-icon">[01]</div><div><span class="b" style="color:#fff">LOCALIZAÇÃO:</span> Mosaic Church · Orlando, FL · EFR Kids 2026</div></div>
+        <div class="mi"><div class="mi-icon">[02]</div><div><span class="b" style="color:#fff">DATA DE OPERAÇÃO:</span> Sexta, 28/08 (18h–21h) · Sábado, 29/08 (9h–20h30)</div></div>
+        <div class="mi"><div class="mi-icon">[03]</div><div><span class="b" style="color:#fff">PÚBLICO-ALVO:</span> Agentes em formação · 4 a 10 anos · 60–100 recrutas</div></div>
+        <div class="mi"><div class="mi-icon">[04]</div><div><span class="b" style="color:#fff">SUA FUNÇÃO:</span> Mensageiro Oficial · Pregação nos dois dias · Voz da Agência</div></div>
+        <div class="mi"><div class="mi-icon">[05]</div><div><span class="b" style="color:#fff">TEMA DA MISSÃO:</span> <span class="cd">"MISSÃO SECRETA — SEREIS MINHAS TESTEMUNHAS"</span></div></div>
+      </div>
+
+      <div class="verse-block">
+        <div class="verse-txt">"Mas recebereis poder, ao descer sobre vós o Espírito Santo, e sereis minhas testemunhas em Jerusalém, em toda a Judeia e Samaria, e até os confins da terra."</div>
+        <div class="verse-ref">// ATOS 1:8 // CÓDIGO DE OPERAÇÃO //</div>
+      </div>
+
+      <div class="txt">Sua missão: equipar cada pequeno agente com a verdade de que possui o poder do Espírito Santo — e que foi enviado ao mundo como testemunha de Jesus Cristo. Que <span class="b">não existe agente pequeno demais</span> para brilhar a luz do Reino.</div>
+
+      <div class="no-refusal">A recusa desta convocação não está prevista nos protocolos da Agência. A operação já está em andamento. Sua presença é determinante. A Agência conta com você.</div>
+
+      <div class="txt">Bem-vindo à operação, agente. <span class="cursor"></span></div>
+
+      <div class="sig-block">
+        <div>
+          <div class="sig-lbl">// convocado por</div>
+          <div class="sig-name">COORDENAÇÃO GERAL</div>
+          <div class="sig-title">Rayssa · Gabi · Thiago · Agência do Reino 2026</div>
+        </div>
+        <div class="seal">
+          <div class="seal-icon">✝</div>
+          <div class="seal-txt">AGÊNCIA<br>DO<br>REINO</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="doc-footer">
+      <div class="f-code">DOC-ARK-2026-K5-CONVOCAÇÃO · CÓPIA ÚNICA · NÃO REPRODUZIR</div>
+      <div class="f-destroy">⚠ DESTRUIR APÓS LEITURA</div>
+    </div>
+
+  </div>
+
+  <div class="bottom-tape">CONFIDENCIAL &nbsp;·&nbsp; DESTINATÁRIO ÚNICO &nbsp;·&nbsp; CONFIDENCIAL</div>
+
+</div>
+</body>
+</html>
